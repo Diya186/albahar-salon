@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Bahar Al Hadi Ladies Salon | Abu Shagara, Sharjah</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --rose: #8B3A52;
+    --rose-light: #C4768A;
+    --ivory: #FAF6F0;
+    --ivory-deep: #F0E8DC;
+    --dark: #1A0F0A;
+    --text: #3A2820;
+    --text-muted: #7A6258;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.25);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--rose);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+  .nav-cta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--rose);
+    color: #fff;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    border-radius: 2px;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--rose-light); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    background: var(--dark);
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  /* Decorative arabesque rings */
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.15);
+    animation: breathe 8s ease-in-out infinite;
+  }
+  .ring-1 { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+  .ring-2 { width: 800px; height: 800px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1s; }
+  .ring-3 { width: 1000px; height: 1000px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%,-50%) scale(1.02); }
+  }
+
+  /* Gold shimmer top bar */
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 780px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--ivory);
+    margin-bottom: 0.4rem;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,246,240,0.55);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-rating {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: rgba(201,169,110,0.12);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .stars { color: var(--gold); letter-spacing: 0.05em; font-size: 0.85rem; }
+  .rating-text { font-size: 0.75rem; color: var(--gold-light); letter-spacing: 0.05em; }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .btn-primary {
+    background: var(--rose);
+    color: #fff;
+    padding: 0.9rem 2.2rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-light);
+    padding: 0.9rem 2.2rem;
+    border: 1px solid rgba(201,169,110,0.4);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  .scroll-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); opacity: 0.6; }
+  @keyframes scrollPulse { 0%,100%{ opacity:0.4; } 50%{ opacity:1; } }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--rose);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    display: inline;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    padding: 0 2.5rem;
+  }
+  .marquee-dot { color: var(--gold-light); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 7rem 2rem; }
+  .section-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+  .divider {
+    width: 48px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 2.5rem;
+  }
+  .container { max-width: 1140px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  .about { background: var(--ivory-deep); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .stat-item { border-left: 2px solid var(--gold); padding-left: 1.2rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* Decorative pattern */
+  .about-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pattern-circle {
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose) 0%, #5C1E32 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem;
+    box-shadow: 0 40px 80px rgba(139,58,82,0.25);
+  }
+  .pattern-circle::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.4);
+  }
+  .pattern-circle::after {
+    content: '';
+    position: absolute;
+    inset: -32px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,169,110,0.2);
+  }
+  .circle-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(250,246,240,0.9);
+    line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+  .circle-attr {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--ivory); }
+  .services-header { text-align: center; margin-bottom: 4rem; }
+  .services-header .divider { margin: 0 auto 0; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--gold-light);
+    border: 1px solid var(--gold-light);
+  }
+  .service-card {
+    background: var(--ivory);
+    padding: 1.8rem 1.5rem;
+    transition: background 0.3s, transform 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--rose);
+    transition: width 0.4s;
+  }
+  .service-card:hover { background: var(--ivory-deep); }
+  .service-card:hover::before { width: 100%; }
+  .service-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+  .service-name {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--dark); }
+  .reviews-section .section-title { color: var(--ivory); }
+  .reviews-section .section-eyebrow { color: var(--gold); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 0;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+  }
+  .review-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    background: rgba(255,255,255,0.07);
+  }
+  .review-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: var(--rose);
+    opacity: 0.3;
+    position: absolute;
+    top: 0.5rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .review-stars { color: var(--gold); font-size: 0.75rem; margin-bottom: 0.8rem; }
+  .review-text {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(250,246,240,0.7);
+    margin-bottom: 1.2rem;
+  }
+  .review-author {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .review-time { font-size: 0.65rem; color: rgba(250,246,240,0.3); margin-top: 0.2rem; }
+
+  /* ── OWNER SPOTLIGHT ── */
+  .owner-section { background: var(--ivory-deep); }
+  .owner-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .owner-badge {
+    background: var(--rose);
+    color: #fff;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 1.2rem;
+    border-radius: 2px;
+  }
+  .owner-section p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+  }
+  .owner-visual {
+    background: linear-gradient(145deg, var(--gold-light) 0%, var(--ivory) 100%);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid var(--gold-light);
+    position: relative;
+  }
+  .sharlet-initial {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--rose);
+    line-height: 1;
+    opacity: 0.15;
+    position: absolute;
+    top: 1rem; right: 2rem;
+  }
+  .owner-name-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--dark);
+    position: relative; z-index: 1;
+  }
+  .owner-title-small {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-top: 0.5rem;
+    position: relative; z-index: 1;
+  }
+  .owner-qualities {
+    margin-top: 2rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+    position: relative; z-index: 1;
+  }
+  .quality-pill {
+    background: white;
+    border: 1px solid var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--rose); }
+  .contact-section .section-eyebrow { color: var(--gold-light); }
+  .contact-section .section-title { color: #fff; }
+  .contact-section .divider { background: linear-gradient(90deg, var(--gold-light), transparent); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info { }
+  .contact-info p {
+    font-size: 0.92rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon { font-size: 1rem; margin-top: 0.1rem; }
+  .contact-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.2rem; }
+  .contact-value { font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+  .contact-value a { color: rgba(255,255,255,0.9); text-decoration: none; }
+  .contact-value a:hover { color: var(--gold-light); }
+
+  .contact-cta-box {
+    background: rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 3rem;
+    border-radius: 4px;
+  }
+  .contact-cta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 0.8rem;
+  }
+  .contact-cta-box p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.9rem 2.2rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.3s;
+    font-weight: 500;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,169,110,0.15);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .footer-sub { font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(250,246,240,0.3); text-transform: uppercase; }
+  .footer-line { width: 40px; height: 1px; background: var(--gold); margin: 1.5rem auto; opacity: 0.3; }
+  .footer-copy { font-size: 0.68rem; color: rgba(250,246,240,0.2); }
+
+  /* ── WATERMARK ── */
+  .watermark {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .watermark-inner {
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    transform: rotate(-28deg);
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+  }
+  .wm {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: rgba(139,58,82,0.1);
+    white-space: nowrap;
+    padding: 2.2rem 2.8rem;
+    user-select: none;
+    letter-spacing: 0.05em;
+  }
+  .wm-footer-brand {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: lowercase;
+    color: rgba(201,169,110,0.45);
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 0.6rem;
+  }
+  .wm-footer-brand::before { content: 'designed by '; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .owner-inner, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { order: -1; }
+    .pattern-circle { width: 260px; height: 260px; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 5rem 1.5rem 4rem; }
+    .ring-1 { width: 300px; height: 300px; }
+    .ring-2 { width: 420px; height: 420px; }
+    .ring-3 { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- WATERMARK -->
+<div class="watermark">
+  <div class="watermark-inner" id="wm-inner"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Al Bahar Al Hadi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:0564919211" class="nav-cta">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <div class="ring ring-3"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Ladies Salon · Abu Shagara, Sharjah</p>
+    <h1 class="hero-title">Where Every Woman<br><em>Blossoms</em></h1>
+    <p class="hero-subtitle">Luxury beauty care, crafted with warmth and expertise</p>
+    <div class="hero-rating">
+      <span class="stars">★ ★ ★ ★ ★</span>
+      <span class="rating-text">4.9 · 29 Reviews on Google</span>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:0564919211" class="btn-primary">Book Appointment</a>
+      <a href="#services" class="btn-outline">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Hair · Skin · Nails <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Facials · Massage <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Bridal Services <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Keratin Treatments <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Eyebrow Threading <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Waxing · Tanning <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hair Color & Balayage <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Make-up Services <span class="marquee-dot">✦</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Hair · Skin · Nails <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Facials · Massage <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Bridal Services <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Keratin Treatments <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Eyebrow Threading <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Waxing · Tanning <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Hair Color & Balayage <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Make-up Services <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-eyebrow">Our Story</p>
+        <h2 class="section-title">A Sanctuary of<br><em>Beauty & Care</em></h2>
+        <div class="divider"></div>
+        <p>Nestled in the heart of Abu Shagara, Al Bahar Al Hadi Ladies Salon has become the most trusted beauty destination for women across Sharjah. For years, we've been a space where clients don't just walk out looking beautiful — they leave feeling genuinely cared for.</p>
+        <p>Our team of skilled professionals brings warmth, expertise, and personal attention to every single service. From a relaxing facial to a bold hair transformation, we treat every client like family.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">4.9</div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">29+</div>
+            <div class="stat-label">Happy Reviews</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Services Offered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Hygienic & Safe</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual reveal">
+        <div class="pattern-circle">
+          <p class="circle-quote">"The best pedicure I've had so far. Truly a wonderful experience."</p>
+          <p class="circle-attr">— Sachini, Loyal Client</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <p class="section-eyebrow">What We Offer</p>
+      <h2 class="section-title">Our <em>Services</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card"><span class="service-icon">✨</span><div class="service-name">Acne Treatments</div></div>
+      <div class="service-card"><span class="service-icon">💅</span><div class="service-name">Acrylic Nails</div></div>
+      <div class="service-card"><span class="service-icon">🎨</span><div class="service-name">Balayage</div></div>
+      <div class="service-card"><span class="service-icon">💨</span><div class="service-name">Blow Dry</div></div>
+      <div class="service-card"><span class="service-icon">🌸</span><div class="service-name">Body Waxing</div></div>
+      <div class="service-card"><span class="service-icon">✂️</span><div class="service-name">Braids</div></div>
+      <div class="service-card"><span class="service-icon">🌺</span><div class="service-name">Brazilian Waxing</div></div>
+      <div class="service-card"><span class="service-icon">👰</span><div class="service-name">Bridal Services</div></div>
+      <div class="service-card"><span class="service-icon">🌟</span><div class="service-name">Eyebrow Beautification</div></div>
+      <div class="service-card"><span class="service-icon">🔮</span><div class="service-name">Eyebrow Shaping</div></div>
+      <div class="service-card"><span class="service-icon">🧵</span><div class="service-name">Eyebrow Threading</div></div>
+      <div class="service-card"><span class="service-icon">💇</span><div class="service-name">Hairstyling</div></div>
+      <div class="service-card"><span class="service-icon">🔀</span><div class="service-name">Hair Threading</div></div>
+      <div class="service-card"><span class="service-icon">💄</span><div class="service-name">Make-up Services</div></div>
+      <div class="service-card"><span class="service-icon">🌙</span><div class="service-name">Manicure</div></div>
+      <div class="service-card"><span class="service-icon">🤲</span><div class="service-name">Massage</div></div>
+      <div class="service-card"><span class="service-icon">🦋</span><div class="service-name">Pedicure</div></div>
+      <div class="service-card"><span class="service-icon">🚿</span><div class="service-name">Shampoo & Conditioning</div></div>
+      <div class="service-card"><span class="service-icon">☀️</span><div class="service-name">Tanning</div></div>
+      <div class="service-card"><span class="service-icon">🪷</span><div class="service-name">Waxing</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3.5rem;">
+      <p class="section-eyebrow">Client Love</p>
+      <h2 class="section-title">What Our Clients<br><em>Say</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Best hair color experience ever! The results are stunning and the service was top-notch. Highly recommend for anyone looking for a transformation.</p>
+        <div class="review-author">Sheenu S Sain</div>
+        <div class="review-time">5 months ago</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Had a wonderful experience. The facial was extremely relaxing, especially the massage. They also have the best pedicure I've ever had. Truly wonderful.</p>
+        <div class="review-author">Sachini Dulakshi</div>
+        <div class="review-time">5 months ago</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">I've been a loyal customer for many years, and it continues to exceed my expectations. Mrs. Sharlet is always warm and welcoming, and her team delivers exceptional service.</p>
+        <div class="review-author">Riyal Louis</div>
+        <div class="review-time">A year ago</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">I did keratin here — it is worth every dirham. Mrs. Sharlet is very good. I have done many facials here too. I suggest anyone can visit this salon and you will be satisfied.</p>
+        <div class="review-author">Ramya Anbu</div>
+        <div class="review-time">7 months ago</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">All staff are very professional and give good suggestions for beauty tips. The place is well maintained and hygienic. I visit very often and I'm always happy.</p>
+        <div class="review-author">Amitha Pradeep</div>
+        <div class="review-time">6 months ago</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Sharlet is amazing — kind, sweet and extremely professional. Her staff Muskaan did a great job with my haircut too. 10/10 for service.</p>
+        <div class="review-author">Shanaz Riaz</div>
+        <div class="review-time">A year ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER SPOTLIGHT -->
+<section class="owner-section" id="team">
+  <div class="container">
+    <div class="owner-inner">
+      <div class="reveal">
+        <span class="owner-badge">Meet the Owner</span>
+        <h2 class="section-title"><em>Sharlet</em> — The<br>Heart of the Salon</h2>
+        <div class="divider"></div>
+        <p>Behind every great salon is a great person. Sharlet, the owner and driving force of Al Bahar Al Hadi, is described by her clients time and again as warm, kind, professional, and genuinely passionate about making women feel beautiful.</p>
+        <p>Whether it's early morning or late night, Sharlet brings her energy and expertise to every client who walks through the door. It's not just about beauty here — it's about trust, consistency, and a personal connection that keeps women coming back for years.</p>
+      </div>
+      <div class="owner-visual reveal">
+        <div class="sharlet-initial">S</div>
+        <div class="owner-name-big">Sharlet</div>
+        <div class="owner-title-small">Owner & Master Stylist</div>
+        <div class="owner-qualities">
+          <div class="quality-pill">✦ Warm & Welcoming</div>
+          <div class="quality-pill">✦ Years of Expertise</div>
+          <div class="quality-pill">✦ Personally Attentive</div>
+          <div class="quality-pill">✦ Trusted by Hundreds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="reveal">
+        <p class="section-eyebrow">Visit Us</p>
+        <h2 class="section-title">Come In,<br><em>Feel Beautiful</em></h2>
+        <div class="divider"></div>
+        <p>We'd love to welcome you. Walk in or call ahead — our team is ready to give you the care and attention you deserve.</p>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Shop No. 2, Abu Shagara<br>Bu Shaghara, Hay Al Qasimiah<br>Sharjah, UAE</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value"><a href="tel:0564919211">056 491 9211</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">⭐</span>
+          <div>
+            <div class="contact-label">Rating</div>
+            <div class="contact-value">4.9 / 5 — Google Maps (29 reviews)</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta-box reveal">
+        <h3>Ready for your transformation?</h3>
+        <p>From a quick threading session to a full bridal look — we're here for every occasion. Call us now and let's make you feel amazing.</p>
+        <a href="tel:0564919211" class="btn-gold">📞 &nbsp;Call Now</a>
+        <br><br>
+        <a href="https://maps.google.com/?q=Al+Bahar+Al+Hadi+Ladies+Salon+Abu+Shagara+Sharjah" target="_blank" class="btn-outline" style="color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.25); display:inline-block; padding:0.9rem 2.2rem; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; border-radius:2px; text-decoration:none;">📍 &nbsp;Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Al Bahar Al Hadi</div>
+  <div class="footer-sub">Ladies Salon · Abu Shagara, Sharjah</div>
+  <div class="footer-line"></div>
+  <div class="footer-copy">© 2025 Al Bahar Al Hadi Ladies Salon. All rights reserved.</div>
+  <div class="wm-footer-brand">dumped.again</div>
+</footer>
+
+<script>
+  // Watermark
+  const wmInner = document.getElementById('wm-inner');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('span');
+    s.className = 'wm';
+    s.textContent = 'dumped.again';
+    wmInner.appendChild(s);
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger service cards
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.transitionDelay = `${(i % 5) * 0.05}s`;
+  });
+
+  // Smooth nav active
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--rose)' : '';
+    });
+  });
+</script>
+</body>
+</html>
